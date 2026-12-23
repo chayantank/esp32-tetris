@@ -126,6 +126,7 @@ tetris/
 │   ├── input.h/cpp   # Joystick analog reads & debouncing logic
 │   ├── game.h/cpp    # Tetris mechanics, piece logic, line clearing, scoring
 │   └── sound.h/cpp   # PWM audio engine, background music playback, SFX interrupts
+├── LICENSE           # MIT
 └── README.md         # This file
 ```
 
@@ -135,4 +136,4 @@ tetris/
 - Game code by **Chayan Tank**.
 - Built using Adafruit GFX and Adafruit SSD1306 libraries.
 
-This project is for **educational and personal use only**. Not affiliated with The Tetris Company.
+The code is under the MIT License, see [LICENSE](LICENSE). The licence covers the code, not the name Tetris. This project is not affiliated with The Tetris Company.
