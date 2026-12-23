@@ -1,41 +1,29 @@
-# 🎮 Tetris on ESP32
+# Tetris on the ESP32
 
-A falling-block game for the ESP32 and a 128×64 OLED screen turned upright. It has a ghost piece, a next-piece preview, music that plays without stopping the game, and a saved high score.
+A falling-block game for the ESP32, played with a joystick on a 128×64 OLED screen turned upright.
 
-**Author:** Chayan Tank
+## Features
 
----
+- Upright screen, 64 pixels wide and 128 high, with a field of 10 by 20 blocks
+- Outline that shows where the piece will land, and a preview of the next piece
+- Music (Korobeiniki) and sound effects that don't stop the game
+- Animated title, line clears and game over screen
+- High score kept when the power is off
 
-## 📸 What It Does
-
-Tetris, played with a joystick on a screen about 2 cm tall. The 128×64 OLED is rotated by 90 degrees, which gives a tall, narrow playing field.
-
-### Features
-- **True Portrait Mode:** 64x128 vertical resolution.
-- **Classic 10x20 Grid:** 6x6 pixel blocks with a seamless 2-pixel wide solid border.
-- **Non-Blocking Audio Engine:** Hardware PWM (`ledc`) plays the Korobeiniki theme. Sound effects interrupt the music.
-- **Polished Animations:** Sine-wave bouncing intro title, glitching "TV Static" Game Over screen, and 5-frame line clearing disintegration.
-- **Ghost Piece & Next Piece Preview:** Uses an ultra-compact `TomThumb` font for the HUD.
-- **Saved high score:** Remembers your high score even when powered off.
-
----
-
-## 🧰 Components Required
+## Components Required
 
 | Component | Quantity | Notes |
 |---|---|---|
 | ESP32 DevKit V1 (30-pin) | 1 | Any ESP32 with ADC pins on GPIO 34/35 works |
 | SSD1306 OLED Display (128×64, I2C) | 1 | I2C address must be `0x3C` |
 | Analog Joystick Module (KY-023) | 1 | Has VRx, VRy analog outputs + SW (click) button |
-| Passive Buzzer | 1 | Must be *passive* to play melodies! |
+| Passive Buzzer | 1 | An active buzzer can't play melodies |
 | Breadboard | 1 | For prototyping connections |
 | Jumper Wires (M-M, M-F) | ~12 | For wiring everything together |
 
----
+## Pin Mapping & Wiring
 
-## 🔌 Pin Mapping & Wiring
-
-### OLED Display (I2C — SSD1306 128×64)
+### OLED Display (I2C, SSD1306 128×64)
 
 | OLED Pin | ESP32 Pin | Notes |
 |---|---|---|
@@ -44,15 +32,15 @@ Tetris, played with a joystick on a screen about 2 cm tall. The 128×64 OLED is 
 | **SDA** | **GPIO 21** | I2C Data (ESP32 default SDA) |
 | **SCL** | **GPIO 22** | I2C Clock (ESP32 default SCL) |
 
-### Joystick (Analog — KY-023 or similar)
+### Joystick (analog, KY-023 or similar)
 
 | Joystick Pin | ESP32 Pin | GPIO | Notes |
 |---|---|---|---|
 | **VRx** (X-axis) | **GPIO 34** | ADC1_CH6 | Analog input for Left/Right |
 | **VRy** (Y-axis) | **GPIO 35** | ADC1_CH7 | Analog input for Rotate and Soft Drop |
 | **SW** (Click) | **GPIO 27** | Digital | Hard Drop button (uses internal pull-up) |
-| **+5V / VCC** | **3.3V** | — | Power (3.3V on ESP32) |
-| **GND** | **GND** | — | Ground |
+| **+5V / VCC** | **3.3V** | | Power (3.3V on ESP32) |
+| **GND** | **GND** | | Ground |
 
 > **Joystick thresholds:** The code reads analog values (0–4095 range on ESP32). Movement is triggered below `1200` or above `2800`.
 
@@ -88,7 +76,7 @@ ESP32 DevKit V1
 └──────────────────────┘
 ```
 
-### Summary Table — All Active Pins
+### All pins in use
 
 | GPIO | Function | Direction | Type |
 |---|---|---|---|
@@ -99,9 +87,7 @@ ESP32 DevKit V1
 | 27 | Joystick SW | Input | Digital (Pull-up) |
 | 14 | Buzzer Signal | Output | PWM (LEDC) |
 
----
-
-## 🛠️ Software Setup (PlatformIO)
+## Software Setup (PlatformIO)
 
 This project is built using **PlatformIO**, rather than the standard Arduino IDE, to better organize the source files.
 
@@ -112,9 +98,7 @@ This project is built using **PlatformIO**, rather than the standard Arduino IDE
 5. Connect your ESP32 via USB.
 6. Click the **Upload** button (the right-pointing arrow at the bottom of the VSCode window) to compile and flash to the board.
 
----
-
-## 🎮 Controls
+## Controls
 
 | Input | Action |
 |---|---|
@@ -122,13 +106,15 @@ This project is built using **PlatformIO**, rather than the standard Arduino IDE
 | Joystick Right (X-axis > 2800) | Move Piece Right |
 | Joystick Down (Y-axis > 2800) | Soft Drop (Accelerate fall) |
 | Joystick Up (Y-axis < 1200) | Rotate Clockwise / Start Game |
-| Joystick Click (GPIO 27) | Hard Drop (Slam and lock) / Start Game |
+| Joystick Click (GPIO 27) | Hard Drop / Start Game |
 
-> **Note:** The controls feature Delayed Auto Shift (DAS), meaning you can hold left or right to seamlessly slide pieces to the edge of the board.
+> **Note:** Hold left or right to slide a piece to the edge of the board.
 
----
+## Scoring
 
-## 📂 Project Structure
+1, 2, 3 or 4 lines at once give 100, 300, 500 or 800 points, a soft drop 1 point per cell and a hard drop 2 per row. The level goes up every 10 lines, and pieces fall faster with each level.
+
+## Project Structure
 
 ```
 tetris/
@@ -143,12 +129,10 @@ tetris/
 └── README.md         # This file
 ```
 
----
-
-## 📜 Credits & License
+## Credits & License
 
 - **Tetris** is a registered trademark of The Tetris Company.
-- ESP32 port, mechanics, and UI developed by **Chayan Tank**.
+- Game code by **Chayan Tank**.
 - Built using Adafruit GFX and Adafruit SSD1306 libraries.
 
 This project is for **educational and personal use only**. Not affiliated with The Tetris Company.
