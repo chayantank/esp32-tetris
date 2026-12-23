@@ -1,6 +1,6 @@
 # 🎮 Tetris on ESP32
 
-A highly polished, fully playable **Tetris clone** running on an **ESP32 DevKit V1** with a **128×64 SSD1306 OLED display** rotated into true portrait mode, using an **analog joystick + button** for input. Features perfectly smooth animations, non-blocking background music, EEPROM high-score saving, and a beautifully compact HUD.
+A falling-block game for the ESP32 and a 128×64 OLED screen turned upright. It has a ghost piece, a next-piece preview, music that plays without stopping the game, and a saved high score.
 
 **Author:** Chayan Tank
 
@@ -8,16 +8,15 @@ A highly polished, fully playable **Tetris clone** running on an **ESP32 DevKit 
 
 ## 📸 What It Does
 
-This project brings the classic Tetris experience to the ESP32 with an obsessive focus on performance and visual polish. The 128x64 monochrome OLED is rotated 90 degrees to provide a perfect vertical playing field.
+Tetris, played with a joystick on a screen about 2 cm tall. The 128×64 OLED is rotated by 90 degrees, which gives a tall, narrow playing field.
 
 ### Features
 - **True Portrait Mode:** 64x128 vertical resolution.
 - **Classic 10x20 Grid:** 6x6 pixel blocks with a seamless 2-pixel wide solid border.
-- **Advanced Raycasting? No!** Just pure, optimized 2D grid logic!
-- **Non-Blocking Audio Engine:** Hardware PWM (`ledc`) plays the classic Korobeiniki theme seamlessly. Game sound effects smoothly interrupt the music.
+- **Non-Blocking Audio Engine:** Hardware PWM (`ledc`) plays the Korobeiniki theme. Sound effects interrupt the music.
 - **Polished Animations:** Sine-wave bouncing intro title, glitching "TV Static" Game Over screen, and 5-frame line clearing disintegration.
 - **Ghost Piece & Next Piece Preview:** Uses an ultra-compact `TomThumb` font for the HUD.
-- **EEPROM Save Data:** Remembers your high score even when powered off.
+- **Saved high score:** Remembers your high score even when powered off.
 
 ---
 
@@ -50,8 +49,8 @@ This project brings the classic Tetris experience to the ESP32 with an obsessive
 | Joystick Pin | ESP32 Pin | GPIO | Notes |
 |---|---|---|---|
 | **VRx** (X-axis) | **GPIO 34** | ADC1_CH6 | Analog input for Left/Right |
-| **VRy** (Y-axis) | **GPIO 35** | ADC1_CH7 | Analog input for Soft Drop |
-| **SW** (Click) | **GPIO 27** | Digital | Hard Drop / Rotate button (uses internal pull-up) |
+| **VRy** (Y-axis) | **GPIO 35** | ADC1_CH7 | Analog input for Rotate and Soft Drop |
+| **SW** (Click) | **GPIO 27** | Digital | Hard Drop button (uses internal pull-up) |
 | **+5V / VCC** | **3.3V** | — | Power (3.3V on ESP32) |
 | **GND** | **GND** | — | Ground |
 
@@ -81,8 +80,8 @@ ESP32 DevKit V1
 │  GPIO 22 (SCL) ───── OLED SCL
 │                      │
 │  GPIO 34 ──────────── Joystick VRx (X-axis → Left/Right)
-│  GPIO 35 ──────────── Joystick VRy (Y-axis → Soft Drop)
-│  GPIO 27 ──────────── Joystick SW  (Click → Hard Drop / Rotate)
+│  GPIO 35 ──────────── Joystick VRy (Y-axis → Rotate / Soft Drop)
+│  GPIO 27 ──────────── Joystick SW  (Click → Hard Drop)
 │                      │
 │  GPIO 14 ──────────── Buzzer Signal (+)
 │                      │
@@ -122,8 +121,8 @@ This project is built using **PlatformIO**, rather than the standard Arduino IDE
 | Joystick Left (X-axis < 1200) | Move Piece Left |
 | Joystick Right (X-axis > 2800) | Move Piece Right |
 | Joystick Down (Y-axis > 2800) | Soft Drop (Accelerate fall) |
-| Joystick Up (Y-axis < 1200) | Hard Drop (Slam and lock) |
-| Fire Button (GPIO 27) | Rotate Clockwise / Start Game |
+| Joystick Up (Y-axis < 1200) | Rotate Clockwise / Start Game |
+| Joystick Click (GPIO 27) | Hard Drop (Slam and lock) / Start Game |
 
 > **Note:** The controls feature Delayed Auto Shift (DAS), meaning you can hold left or right to seamlessly slide pieces to the edge of the board.
 
